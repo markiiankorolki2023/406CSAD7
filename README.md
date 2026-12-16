@@ -1,22 +1,29 @@
-# 406CSAD7 — Build Engineer
+# 406CSAD7 — hello
 
 **Студент:** Король Маркіян Олегович  
 **Група:** КІ-406  
 **Номер у списку:** 7  
 **Варіант:** 1 (7 за модулем 6)
 
-У репозиторії створюється AI-агент GitHub Copilot у ролі Build Engineer. Він призначений для підготовки з нуля навчального C++17-проєкту `hello`: програма виводить `Hello World`, бібліотека `ki406` містить `int add(int a, int b)`, а тест `BasicAddition` запускається через CTest. Система складання — CMake 3.20+, перевірки — GoogleTest, підключений через зафіксований FetchContent-реліз.
+Навчальний проєкт на C++17: програма `hello` виводить `Hello World`, а бібліотека `ki406` надає функцію додавання `ki406::add`. Тест `Calc.BasicAddition` запускається через CTest із GoogleTest, який CMake завантажує через FetchContent із зафіксованого релізу.
 
-Агент, його skills, prompts і документація містяться в `.github/` та `docs/`. Файли проєкту — вихідний код, `CMakeLists.txt`, тести й workflow — будуть створені пізніше самим агентом через процес `init`; вони навмисно відсутні на цьому етапі.
+## Збірка й перевірка
 
-## Запуск агента
+Потрібні CMake 3.20+ і сумісний компілятор C++17. Під час першого конфігурування потрібен доступ до мережі для завантаження GoogleTest.
 
-З кореня репозиторію запустіть Copilot CLI:
+Виконайте команди окремо з кореня репозиторію:
 
 ```powershell
-copilot --agent build-engineer
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\hello.exe
 ```
 
-Після запуску попросіть агента виконати повну ініціалізацію, наприклад: `Виконай повний init-процес для проєкту hello, дотримуйся init.prompt.md і зупиняйся на першій помилці.` Команди описані у `.github/prompts/`; поточна версія Copilot CLI не завантажує ці VS Code prompt-файли як slash-команди, тож передайте відповідний запит агенту або відкрийте промпт у сумісному клієнті.
+Для повної перевірки на Windows запустіть `cmd.exe /c .\ci.bat`; на Linux/macOS — `bash ci.sh`. Програма має вивести рівно `Hello World`. Артефакти збірки зберігаються в `build/`, який ігнорується Git.
 
-Деталі запуску на Windows і локальної перевірки наведені в [`docs/usage.md`](docs/usage.md); архітектуру агента описано в [`docs/architecture.md`](docs/architecture.md).
+## Інфраструктура агента
+
+Build Engineer, його skills і prompts розташовані в `.github/`. Документація використання й архітектури агента є в [`docs/`](docs/).
+
+Інструкції запуску агента через GitHub Copilot CLI наведені в [документації використання](docs/usage.md#запуск-через-github-copilot-cli).

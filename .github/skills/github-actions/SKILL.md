@@ -12,8 +12,9 @@ Use this skill after `ci.sh` and `ci.bat` exist. Create `.github/workflows/ci.ym
 - Trigger on `push` and `pull_request`, each restricted to branches `develop` and `master`.
 - Use one job with `runs-on: ${{ matrix.os }}` and the three-entry OS matrix.
 - Steps: checkout, call `bash ci.sh` on Ubuntu/macOS or `ci.bat` on Windows, then upload the executable as an artifact.
+- Before generating or updating the workflow, verify the major versions of official actions against their current official releases; do not rely on stale examples or remembered versions. Use `actions/checkout@v7` and `actions/upload-artifact@v7` (Node.js 24).
 - Delegate all configure/build/test/output validation to the scripts. Do not duplicate CMake, build, CTest, or program-run commands in YAML.
-- Upload `build/Release/hello.exe` on Windows and `build/hello` on Ubuntu/macOS. Use an existing supported upload-artifact action version, give artifacts an OS-specific name, and fail if the expected artifact path is absent.
+- Upload `build/Release/hello.exe` on Windows and `build/hello` on Ubuntu/macOS. Use `actions/upload-artifact@v7`, give artifacts an OS-specific name, and fail if the expected artifact path is absent.
 - Do not add tokens, secrets, unrelated jobs, or additional matrix values.
 - Preserve existing workflow configuration and avoid adding duplicate steps/triggers on rerun.
 

@@ -10,6 +10,7 @@ agent: build-engineer
 - `git-init` has succeeded and the current directory is the repository root.
 - Inputs are project name `hello` and namespace `ki406`.
 - Inspect existing paths first; preserve existing user data and do not overwrite incompatible files.
+- Check each file's presence with its own `Test-Path <path>` command, and use `Get-ChildItem` to inspect directory contents. Run every command separately; no `foreach`, command chains (`;`, `&&`, `|`), or one-line `if/else`. Check each command's exit code separately before proceeding.
 
 ## Actions
 
@@ -26,6 +27,7 @@ git status --short
 git check-ignore -v build/
 ```
 
+Run each command separately and check its exit code before continuing.
 Also inspect each expected file, source output/declaration consistency, and ensure the requested `.gitattributes` and `.gitignore` entries are not duplicated.
 
 ## Error message
