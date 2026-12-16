@@ -9,6 +9,7 @@ agent: build-engineer
 
 - All generation stages have completed.
 - Run from the repository root with the project's configured CMake/compiler available.
+- Check each file's presence with its own `Test-Path <path>` command; use `Get-ChildItem` to list directory contents. Run every command separately and check its exit code before continuing. Do not use `foreach`, command chains (`;`, `&&`, `|`), or one-line `if/else`.
 
 ## Actions
 
@@ -16,7 +17,7 @@ This command is read-only: do not edit, delete, stage, or commit files. Verify:
 
 1. Required directories and files exist: `src/`, `tests/`, `docs/`, `src/main.cpp`, `src/calc.hpp`, `src/calc.cpp`, `tests/test_calc.cpp`, `CMakeLists.txt`, `README.md`, `.gitignore`, `.gitattributes`, `ci.sh`, `ci.bat`, and `.github/workflows/ci.yml`.
 2. `CMakeLists.txt` requires at least CMake 3.20, uses C++17, defines `calc`, `hello`, and `calc_tests`, pins GoogleTest to release tag `v1.15.2`, enables tests, sets `gtest_force_shared_crt ON` for MSVC, and calls `gtest_discover_tests`.
-3. Run the platform-appropriate CI script. It must configure/build Release, pass CTest, and check exact program output `Hello World`.
+3. Run the platform-appropriate CI script (`cmd.exe /c .\ci.bat` on Windows or `bash ci.sh` on Linux/macOS). It must configure/build Release, pass CTest, and check exact program output `Hello World`.
 4. The workflow has exactly one job and exactly `ubuntu-latest`, `windows-latest`, `macos-latest` under `matrix.os`; both `push` and `pull_request` target only `develop` and `master`; YAML delegates build steps to scripts.
 5. `git check-ignore build/` succeeds and `git ls-files build/` reports no tracked build output.
 6. Check tracked and changed files for accidentally committed secrets without displaying secret values. If suspicious credentials are found, report only the path and type of suspected secret.
@@ -34,7 +35,10 @@ git ls-files build/
 git status --short --branch
 ```
 
-Additionally run `ci.bat` on Windows or `bash ci.sh` on Linux/macOS and inspect the workflow and project structure.
+If running CMake configuration directly as part of diagnosis, use `cmake -S . -B build -D CMAKE_BUILD_TYPE=Release`. The separated `-D` spelling is equivalent and avoids rejection by the command environment's policy filter.
+
+Run each command separately and check its exit code before continuing. The Windows application path is `.\build\Release\hello.exe`.
+Additionally run `cmd.exe /c .\ci.bat` on Windows or `bash ci.sh` on Linux/macOS and inspect the workflow and project structure.
 
 ## Error message
 

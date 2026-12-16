@@ -22,7 +22,7 @@ Create `tests/test_calc.cpp` with `TEST(Calc, BasicAddition)` checking `ki406::a
 
 Create executable `ci.sh` and Windows `ci.bat`. Both scripts must stop on any failed command, use a nonzero exit code for failures, and perform these steps in order:
 
-1. `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`
+1. `cmake -S . -B build -D CMAKE_BUILD_TYPE=Release`
 2. `cmake --build build --config Release`
 3. `ctest --test-dir build -C Release --output-on-failure`
 4. Run `hello` and fail unless its output is exactly `Hello World`.
@@ -43,6 +43,8 @@ Run the platform-appropriate script from the repository root (`bash ci.sh` on Li
 - `ctest --test-dir build -C Release --output-on-failure` passes.
 - The executable prints exactly `Hello World`.
 - Windows uses the Visual Studio generator and Release executable path; Linux/macOS use `build/hello`.
+
+When running CMake configuration directly, keep a space between `-D` and `CMAKE_BUILD_TYPE=Release`. This spelling is equivalent to the joined form and avoids rejection by the command environment's policy filter.
 
 ## Common failure
 

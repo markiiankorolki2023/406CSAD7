@@ -10,6 +10,7 @@ agent: build-engineer
 - Run from the repository root.
 - The directory must already be a Git worktree. Do not create a nested repository or initialize Git automatically.
 - Inspect `.gitignore` and the current working tree before changing anything.
+- Run each command separately and simply. Use a separate `Test-Path <path>` for every file whose presence is checked and `Get-ChildItem` to list directory contents. Do not use `foreach`, command chains (`;`, `&&`, `|`), or one-line `if/else`. Check each command's exit code separately before continuing.
 
 ## Actions
 
@@ -30,6 +31,7 @@ git check-ignore -v build/
 git status --short --branch
 ```
 
+Run each listed command as a separate invocation, and check its exit code before running the next one.
 Check that every ignore entry occurs once and that only `.gitignore` is newly changed by this command.
 
 ## Error message

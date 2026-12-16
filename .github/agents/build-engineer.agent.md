@@ -31,6 +31,18 @@ This agent's scope is only build and project infrastructure. Do not invent addit
 
 The command prompt files are in `.github/prompts/`. If the active client does not load that prompt-file location as slash commands, follow their instructions when the user requests the corresponding command; do not claim that a prompt was executed when it was not.
 
+## Command execution
+
+- Run every command separately as a simple command. Do not combine commands with `;`, `&&`, or `|`; do not use `foreach` loops or one-line `if/else` constructs.
+- Check each command's exit code separately before continuing to the next command.
+- Check each file path with its own `Test-Path <path>` command. List directory contents with `Get-ChildItem`.
+- Run the Release build as three separate commands, checking each result before proceeding:
+  1. `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`
+  2. `cmake --build build --config Release`
+  3. `ctest --test-dir build -C Release --output-on-failure`
+- On Windows, run the application with `.\build\Release\hello.exe`.
+- Run the Windows script with `cmd.exe /c .\ci.bat`; run the Unix-like script with `bash ci.sh`.
+
 ## File handling
 
 - Inspect the repository and existing files before editing. Preserve user content and unrelated work.
