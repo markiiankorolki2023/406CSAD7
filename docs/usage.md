@@ -58,3 +58,19 @@ ctest --test-dir build -C Release --output-on-failure
 - CTest знаходить тест `Calc.BasicAddition` і завершується з кодом 0.
 - Виконуваний файл друкує `Hello World`.
 - Локальна папка `build/` ігнорується Git.
+
+## Запуск через GitHub Copilot CLI
+
+Виконуйте команди з PowerShell у корені репозиторію. Команда оркестратора запускає повний `init`:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай init з .github/prompts/init.prompt.md для проєкту hello, простір імен ki406' --allow-tool write --allow-tool 'shell(cmake:*)' --allow-tool 'shell(ctest:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --allow-tool 'shell(git status)' --allow-tool 'shell(git grep)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)' --deny-tool 'shell(Remove-Item)'
+```
+
+Для окремої перевірки скористайтеся командою:
+
+```powershell
+copilot --agent build-engineer -p 'Виконай check з .github/prompts/check.prompt.md' --allow-tool write --allow-tool 'shell(cmake:*)' --allow-tool 'shell(ctest:*)' --allow-tool 'shell(bash:*)' --allow-tool 'shell(cmd.exe:*)' --allow-tool 'shell(git status)' --allow-tool 'shell(git grep)' --deny-tool 'shell(git push)' --deny-tool 'shell(git commit)' --deny-tool 'shell(rm)' --deny-tool 'shell(Remove-Item)'
+```
+
+Прапорці `--allow-tool` надають агенту потрібний доступ до запису й перевірочних команд; `--deny-tool` явно забороняють пушення, коміти та видалення файлів. Заборона має пріоритет над дозволом. У неінтерактивному режимі складені команди (цикли, конвеєри й ланцюжки) та запис `-DCMAKE_BUILD_TYPE=Release` відхиляються, тому агент запускає прості окремі команди й використовує рівнозначний запис `-D CMAKE_BUILD_TYPE=Release`.

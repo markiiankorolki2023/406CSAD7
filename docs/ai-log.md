@@ -37,3 +37,11 @@
 Попередній запуск `init` зупинився на етапі `create-build`: командне середовище відхилило `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`. Перевірка підтвердила, що `cmake -S . -B build` і варіант із розділеним прапорцем `-D CMAKE_BUILD_TYPE=Release` дозволені, тоді як злитий запис `-DCMAKE_BUILD_TYPE=Release` блокується політикою середовища.
 
 Це обмеження фільтра команд, а не CMake: обидва варіанти `-D` семантично рівнозначні. Інструкції `build-and-test`, `create-build`, `check` і `docs/usage.md`, а також команди конфігурації в `ci.sh` та `ci.bat`, узгоджено на записі `-D CMAKE_BUILD_TYPE=Release`. Далі `init` продовжується від перевірок `create-build`, не створюючи повторно вже наявні файли.
+
+## Застарілі мажорні версії GitHub Actions
+
+Перший запуск GitHub Actions у PR `lab1/finish` успішно пройшов на Ubuntu, Windows і macOS, але всі job попереджали, що `actions/checkout@v4` та `actions/upload-artifact@v4` націлені на Node.js 20 і примусово запускаються на Node.js 24. Причиною були застарілі мажорні версії, згенеровані skill-ом `github-actions`. Workflow оновлено до `actions/checkout@v7` і `actions/upload-artifact@v7`; skill і prompt генерації тепер вимагають звіряти версії офіційних дій з актуальними релізами, а `check` перевіряє мінімум v7.
+
+## Повторний запуск `init`: ідемпотентність
+
+Повторний `init` запущено для перевірки ідемпотентності вже створеного проєкту. Наявні файли не змінено; `git status` і `git diff` залишилися порожніми, а етап `check` пройшов, зокрема Release-збірку, CTest і перевірку точного виводу `Hello World`.

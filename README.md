@@ -25,3 +25,5 @@ ctest --test-dir build -C Release --output-on-failure
 ## Інфраструктура агента
 
 Build Engineer, його skills і prompts розташовані в `.github/`. Документація використання й архітектури агента є в [`docs/`](docs/).
+
+Інструкції запуску агента через GitHub Copilot CLI наведені в [документації використання](docs/usage.md#запуск-через-github-copilot-cli).
