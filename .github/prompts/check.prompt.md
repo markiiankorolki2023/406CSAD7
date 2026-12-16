@@ -18,7 +18,7 @@ This command is read-only: do not edit, delete, stage, or commit files. Verify:
 1. Required directories and files exist: `src/`, `tests/`, `docs/`, `src/main.cpp`, `src/calc.hpp`, `src/calc.cpp`, `tests/test_calc.cpp`, `CMakeLists.txt`, `README.md`, `.gitignore`, `.gitattributes`, `ci.sh`, `ci.bat`, and `.github/workflows/ci.yml`.
 2. `CMakeLists.txt` requires at least CMake 3.20, uses C++17, defines `calc`, `hello`, and `calc_tests`, pins GoogleTest to release tag `v1.15.2`, enables tests, sets `gtest_force_shared_crt ON` for MSVC, and calls `gtest_discover_tests`.
 3. Run the platform-appropriate CI script (`cmd.exe /c .\ci.bat` on Windows or `bash ci.sh` on Linux/macOS). It must configure/build Release, pass CTest, and check exact program output `Hello World`.
-4. The workflow has exactly one job and exactly `ubuntu-latest`, `windows-latest`, `macos-latest` under `matrix.os`; both `push` and `pull_request` target only `develop` and `master`; YAML delegates build steps to scripts.
+4. The workflow has exactly one job and exactly `ubuntu-latest`, `windows-latest`, `macos-latest` under `matrix.os`; both `push` and `pull_request` target only `develop` and `master`; YAML delegates build steps to scripts; `actions/checkout` and `actions/upload-artifact` are both v7 or newer (no major version below v7).
 5. `git check-ignore build/` succeeds and `git ls-files build/` reports no tracked build output.
 6. Scan tracked files for private-key headers, GitHub tokens, AWS access-key IDs, and password/secret/token/api_key assignments. Run this one command by itself:
 

@@ -21,7 +21,7 @@ jobs:
           - macos-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build and test on Windows
         if: runner.os == 'Windows'
         shell: cmd
@@ -31,14 +31,14 @@ jobs:
         run: bash ci.sh
       - name: Upload Windows executable
         if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hello-${{ matrix.os }}
           path: build/Release/hello.exe
           if-no-files-found: error
       - name: Upload Unix executable
         if: runner.os != 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hello-${{ matrix.os }}
           path: build/hello
