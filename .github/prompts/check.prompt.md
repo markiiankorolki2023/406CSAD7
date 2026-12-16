@@ -9,7 +9,7 @@ agent: build-engineer
 
 - All generation stages have completed.
 - Run from the repository root with the project's configured CMake/compiler available.
-- Check each file's presence with its own `Test-Path <path>` command; use `Get-ChildItem` to list directory contents. Run every command separately and check its exit code before continuing. Do not use `foreach`, command chains (`;`, `&&`, `|`), or one-line `if/else`.
+- Check each file's presence with its own `Test-Path <path>` command; use `Get-ChildItem` to list directory contents. Run every command separately and check its exit code before continuing. Do not use `foreach`, command chains (`;`, `&&`, `|`), or one-line `if/else`. For the secret scan, use only the single `git grep` command below.
 
 ## Actions
 
@@ -20,7 +20,13 @@ This command is read-only: do not edit, delete, stage, or commit files. Verify:
 3. Run the platform-appropriate CI script (`cmd.exe /c .\ci.bat` on Windows or `bash ci.sh` on Linux/macOS). It must configure/build Release, pass CTest, and check exact program output `Hello World`.
 4. The workflow has exactly one job and exactly `ubuntu-latest`, `windows-latest`, `macos-latest` under `matrix.os`; both `push` and `pull_request` target only `develop` and `master`; YAML delegates build steps to scripts.
 5. `git check-ignore build/` succeeds and `git ls-files build/` reports no tracked build output.
-6. Check tracked and changed files for accidentally committed secrets without displaying secret values. If suspicious credentials are found, report only the path and type of suspected secret.
+6. Scan tracked files for private-key headers, GitHub tokens, AWS access-key IDs, and password/secret/token/api_key assignments. Run this one command by itself:
+
+   ```text
+   git grep -n -I -E '(-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|ghu_[A-Za-z0-9]{20,}|ghs_[A-Za-z0-9]{20,}|ghr_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|(password|passwd|secret|token|api_key)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9/+_.=-]{8,})'
+   ```
+
+   `git grep` searches only tracked files; `build/` and `.git/` are excluded automatically. Exit code 1 means no matches and passes; exit code 0 means matches and fails; any other exit code means the scan errored. For matches, report only the file path and line number, never matched text or secret values. This command works unchanged in PowerShell, cmd, and bash.
 7. Display `git status --short --branch`; do not change the working tree.
 
 ## Expected files
