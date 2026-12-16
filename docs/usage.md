@@ -1,0 +1,58 @@
+# Використання агента
+
+## Вимоги
+
+Потрібні GitHub Copilot CLI, CMake 3.20 або новіший, Visual Studio 2022 зі встановленими компонентами розробки C++, а також доступ до мережі для першого завантаження GoogleTest через CMake `FetchContent`. Агент не встановлює програми чи компілятори.
+
+## Запуск у Copilot CLI на Windows
+
+Відкрийте PowerShell або Git Bash у корені репозиторію `406CSAD7`. Запустіть CLI з агентом:
+
+```powershell
+copilot --agent build-engineer
+```
+
+У запиті Copilot попросіть виконати повну ініціалізацію, наприклад: `Виконай повний init-процес для проєкту hello, дотримуйся init.prompt.md і зупиняйся на першій помилці.` Щоб виконати окремий етап, попросіть відповідно `git-init`, `create-project`, `create-build`, `create-actions` або `check`.
+
+Файли команд у `.github/prompts/` описують ці етапи. За документацією Copilot CLI цієї версії, CLI не завантажує `.github/prompts/*.prompt.md` як slash-команди. Тому передайте запит агенту як наведений вище текст або скопіюйте потрібні інструкції з prompt-файлу; не вводьте `/init` чи іншу slash-команду, очікуючи, що CLI її автоматично знайде.
+
+## Локальна перевірка: PowerShell і Visual Studio 2022
+
+У корені проєкту запустіть:
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\hello.exe
+```
+
+Остання команда має надрукувати рівно `Hello World`. Для повного набору перевірок скриптом виконайте:
+
+```powershell
+.\ci.bat
+```
+
+Якщо скрипт не запускається без префікса, виконайте `cmd /c ci.bat`. Використовуйте Visual Studio 2022 із C++ workload; агент не перемикає генератор на інший і не встановлює відсутні компоненти.
+
+## Локальна перевірка: Git Bash
+
+Git Bash також може запускати CMake із Visual Studio 2022, якщо його генератор доступний у середовищі:
+
+```bash
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+./build/Release/hello.exe
+```
+
+Щоб перевірити shell-скрипт, використовуйте `bash ci.sh` у Linux/macOS або сумісному Unix-середовищі. На Windows із Visual Studio рекомендований `ci.bat`, оскільки проєкт використовує multi-config генератор.
+
+## Очікувані результати
+
+- Збірка Release зберігається в `build/`.
+- У Windows з Visual Studio виконуваний файл: `build/Release/hello.exe`.
+- У Linux і macOS: `build/hello`.
+- CTest знаходить тест `Calc.BasicAddition` і завершується з кодом 0.
+- Виконуваний файл друкує `Hello World`.
+- Локальна папка `build/` ігнорується Git.
