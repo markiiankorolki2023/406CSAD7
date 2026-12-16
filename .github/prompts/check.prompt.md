@@ -27,7 +27,8 @@ This command is read-only: do not edit, delete, stage, or commit files. Verify:
    ```
 
    `git grep` searches only tracked files; `build/` and `.git/` are excluded automatically. Exit code 1 means no matches and passes; exit code 0 means matches and fails; any other exit code means the scan errored. For matches, report only the file path and line number, never matched text or secret values. This command works unchanged in PowerShell, cmd, and bash.
-7. Display `git status --short --branch`; do not change the working tree.
+7. Verify that the joined CMake build-type flag does not occur outside `docs/ai-log.md`. Run `git grep -n -E -e '-D+CMAKE_BUILD_TYPE' -- . ':(exclude)docs/ai-log.md'` by itself. The regular expression matches the joined flag without spelling it literally in this prompt. Exit code 1 means no matches and passes; exit code 0 means the check fails; any other exit code means the scan errored.
+8. Display `git status --short --branch`; do not change the working tree.
 
 ## Expected files
 
@@ -38,6 +39,7 @@ No files are created or changed by `check`. It returns a concise pass/fail repor
 ```text
 git check-ignore build/
 git ls-files build/
+git grep -n -E -e '-D+CMAKE_BUILD_TYPE' -- . ':(exclude)docs/ai-log.md'
 git status --short --branch
 ```
 

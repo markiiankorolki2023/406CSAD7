@@ -37,7 +37,7 @@ The command prompt files are in `.github/prompts/`. If the active client does no
 - Check each command's exit code separately before continuing to the next command.
 - Check each file path with its own `Test-Path <path>` command. List directory contents with `Get-ChildItem`.
 - Run the Release build as three separate commands, checking each result before proceeding:
-  1. `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`
+  1. `cmake -S . -B build -D CMAKE_BUILD_TYPE=Release`
   2. `cmake --build build --config Release`
   3. `ctest --test-dir build -C Release --output-on-failure`
 - On Windows, run the application with `.\build\Release\hello.exe`.

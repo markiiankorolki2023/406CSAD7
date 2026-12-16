@@ -14,7 +14,7 @@
 Виконайте команди окремо з кореня репозиторію:
 
 ```powershell
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -D CMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\build\Release\hello.exe
