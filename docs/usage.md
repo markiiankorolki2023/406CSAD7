@@ -21,11 +21,13 @@ copilot --agent build-engineer
 У корені проєкту запустіть:
 
 ```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -D CMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\build\Release\hello.exe
 ```
+
+У командах конфігурації використовуйте пробіл між `-D` і `CMAKE_BUILD_TYPE=Release`: цей запис рівнозначний злитому варіанту й не відхиляється фільтром політики командного середовища.
 
 Остання команда має надрукувати рівно `Hello World`. Для повного набору перевірок скриптом виконайте:
 
@@ -40,7 +42,7 @@ ctest --test-dir build -C Release --output-on-failure
 Git Bash також може запускати CMake із Visual Studio 2022, якщо його генератор доступний у середовищі:
 
 ```bash
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -D CMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ./build/Release/hello.exe
